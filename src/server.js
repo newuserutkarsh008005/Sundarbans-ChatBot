@@ -350,8 +350,8 @@ app.get("/chat", async (req, res) => {
         provider: generalResult.provider,
         category: "general-fallback",
         retrieval: {
-          provider: "ollama",
-          model: "nomic-embed-text",
+          provider: "voyage-ai",
+          model: "voyage-4-lite",
           queryType: null,
           scope: "related",
           documents_retrieved: documents.length,
@@ -895,8 +895,8 @@ else {
       category: "rag",
 
       retrieval: {
-        provider: "ollama",
-        model: "nomic-embed-text",
+        provider: "voyage-ai",
+        model: "voyage-4-lite",
 
         queryType:
           plan.queryType,
