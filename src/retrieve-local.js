@@ -1,5 +1,5 @@
 const pool = require("./db");
-const { createLocalEmbedding } = require("./embeddings-local");
+const { createEmbedding } = require("./embeddings");
 
 /*
 |--------------------------------------------------------------------------
@@ -257,7 +257,7 @@ async function retrieveHybrid(
   limit
 ) {
   const queryEmbedding =
-    await createLocalEmbedding(query);
+    await createEmbedding(query, "query");
 
   /*
    * We retrieve a wider candidate pool first.
@@ -297,16 +297,16 @@ async function retrieveHybrid(
       metadata,
 
       1 - (
-        local_embedding <=> $1::vector
+        embedding <=> $1::vector
       ) AS similarity
 
     FROM documents
 
-    WHERE local_embedding IS NOT NULL
+    WHERE embedding IS NOT NULL
       ${typeFilter}
 
     ORDER BY
-      local_embedding <=> $1::vector
+      embedding <=> $1::vector
 
     LIMIT $${queryType ? 3 : 2};
     `,
