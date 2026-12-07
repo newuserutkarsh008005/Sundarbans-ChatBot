@@ -895,8 +895,8 @@ else {
       category: "rag",
 
       retrieval: {
-        provider: "ollama",
-        model: "nomic-embed-text",
+        provider: "voyage-ai",
+        model: "voyage-4-lite",
 
         queryType:
           plan.queryType,
